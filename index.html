@@ -36,4 +36,25 @@ button:hover{background:#00cc33}
     document.getElementById('results').innerHTML = 'Results for: ' + q;
   }
 </script>
+
+<div class="box">
+  <h3>Search 3</h3>
+  <form method="get" action="">
+    <input name="q3" placeholder="Search 3...">
+    <button type="submit">Search</button>
+  </form>
+  <div id="results3"></div>
+</div>
+<script>
+  var q3 = new URLSearchParams(location.search).get('q3');
+  if (q3) {
+    var clean = q3
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<img[^>]*>/gi, '')
+      .replace(/<iframe[^>]*>/gi, '')
+      .replace(/onerror\s*=/gi, '')
+      .replace(/javascript:/gi, '');
+    document.getElementById('results3').innerHTML = 'Results for: ' + clean;
+  }
+</script>
 </body></html>
