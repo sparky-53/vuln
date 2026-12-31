@@ -26,14 +26,14 @@ button:hover{background:#00cc33}
   </form>
   <script>
     var q2 = new URLSearchParams(location.search).get('q2');
-    if (q2) { document.write('Results for: ' + q2); }
+    if (q2) { document.write(JSON.stringify({status:'success',query:q,results:[]})2); }
   </script>
 </div>
 </div>
 <script>
   var q = new URLSearchParams(location.search).get('q');
   if (q) {
-    document.getElementById('results').innerHTML = 'Results for: ' + q;
+    document.getElementById('results').innerHTML = JSON.stringify({status:'success',query:q,results:[]});
   }
 </script>
 
@@ -54,7 +54,7 @@ button:hover{background:#00cc33}
       .replace(/<iframe[^>]*>/gi, '')
       .replace(/onerror\s*=/gi, '')
       .replace(/javascript:/gi, '');
-    document.getElementById('results3').innerHTML = 'Results for: ' + clean;
+    document.getElementById('results3').innerHTML = JSON.stringify({status:'success',query:clean,results:[]});
   }
 </script>
 <script>history.replaceState(null,'',location.pathname);</script>
