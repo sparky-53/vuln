@@ -29,21 +29,11 @@ button:hover{background:#00cc33}
     if (q2) { document.write('Results for: ' + q2); }
   </script>
 </div>
-<div class="box">
-  <h3>Comment</h3>
-  <input id="comment" placeholder="Your comment">
-  <button onclick="saveComment()">Post</button>
-  <div id="comments"></div>
 </div>
 <script>
   var q = new URLSearchParams(location.search).get('q');
   if (q) {
     document.getElementById('results').innerHTML = 'Results for: ' + q;
   }
-  function renderComments() {}
-  function saveComment() {
-    document.getElementById('comments').innerHTML = '<p>' + document.getElementById('comment').value + '</p>';
-  }
-  renderComments();
 </script>
 </body></html>
