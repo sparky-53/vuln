@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Vuln Lab - Search</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:40px auto;padding:0 16px}input{width:75%;padding:10px}button{padding:10px 18px}.box{border:1px solid #ccc;padding:16px;margin-top:20px}</style></head>
+<body>
+<h1>Vuln Lab</h1>
+<p>Intentionally vulnerable test site for OSM. Do not use in production.</p>
+<form method="get" action="">
+  <input name="q" placeholder="Search...">
+  <button type="submit">Search</button>
+</form>
+<div class="box" id="results"></div>
+<div class="box">
+  <h3>Leave a comment</h3>
+  <input id="comment" placeholder="Your comment">
+  <button onclick="saveComment()">Post</button>
+  <div id="comments"></div>
+</div>
+<script>
+  var q = new URLSearchParams(location.search).get('q');
+  if (q) {
+    document.getElementById('results').innerHTML = 'Results for: ' + q;
+  }
+  function renderComments() {
+    var list = JSON.parse(localStorage.getItem('comments') || '[]');
+    document.getElementById('comments').innerHTML = list.map(function(c){ return '<p>' + c + '</p>'; }).join('');
+  }
+  function saveComment() {
+    var list = JSON.parse(localStorage.getItem('comments') || '[]');
+    list.push(document.getElementById('comment').value);
+    localStorage.setItem('comments', JSON.stringify(list));
+    renderComments();
+  }
+  renderComments();
+</script>
+</body></html>
