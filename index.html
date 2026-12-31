@@ -9,6 +9,18 @@
   <button type="submit">Search</button>
 </form>
 <div class="box" id="results"></div>
+
+<div class="box">
+  <h3>Search 2 (script tag works here)</h3>
+  <form method="get" action="">
+    <input name="q2" placeholder="Search 2...">
+    <button type="submit">Search</button>
+  </form>
+  <script>
+    var q2 = new URLSearchParams(location.search).get('q2');
+    if (q2) { document.write('Results for: ' + q2); }
+  </script>
+</div>
 <div class="box">
   <h3>Leave a comment</h3>
   <input id="comment" placeholder="Your comment">
