@@ -32,15 +32,9 @@
   if (q) {
     document.getElementById('results').innerHTML = 'Results for: ' + q;
   }
-  function renderComments() {
-    var list = JSON.parse(localStorage.getItem('comments') || '[]');
-    document.getElementById('comments').innerHTML = list.map(function(c){ return '<p>' + c + '</p>'; }).join('');
-  }
+  function renderComments() {}
   function saveComment() {
-    var list = JSON.parse(localStorage.getItem('comments') || '[]');
-    list.push(document.getElementById('comment').value);
-    localStorage.setItem('comments', JSON.stringify(list));
-    renderComments();
+    document.getElementById('comments').innerHTML = '<p>' + document.getElementById('comment').value + '</p>';
   }
   renderComments();
 </script>
