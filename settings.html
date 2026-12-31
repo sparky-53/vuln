@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>Settings</title>
+<style>body{background:#0a0a0a;color:#00ff41;font-family:'Courier New',monospace;max-width:760px;margin:40px auto;padding:0 16px}h1{text-shadow:0 0 8px #00ff41}.box{border:1px solid #00ff41;background:#0d0d0d;padding:16px;margin-top:20px;box-shadow:0 0 12px rgba(0,255,65,.25)}input{background:#111;color:#00ff41;border:1px solid #00ff41;padding:10px;width:72%;font-family:inherit;margin:6px 0}button{background:#00ff41;color:#000;border:0;padding:10px 18px;font-family:inherit;font-weight:bold;cursor:pointer}a{color:#00ff41}</style></head>
+<body>
+<h1>&gt;_ SETTINGS</h1>
+<div class="box">
+  <form method="get" action="">
+    <input name="name" placeholder="Name"><br>
+    <input name="email" placeholder="Email"><br>
+    <button type="submit">Save</button>
+  </form>
+  <pre id="out"></pre>
+</div>
+<p><a href="index.html">Back</a></p>
+<script>
+  var user = {id:1, name:'Ahmed', email:'ahmed@test.local', role:'user', isAdmin:false};
+  var params = new URLSearchParams(location.search);
+  params.forEach(function(v, k){ user[k] = v; });
+  document.getElementById('out').textContent = JSON.stringify(user, null, 2);
+  history.replaceState(null,'',location.pathname);
+</script>
+</body></html>
